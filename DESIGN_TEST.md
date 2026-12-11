@@ -40,9 +40,19 @@ Spec → implementation mapping:
   대신 메타 라벨은 11–12px mono로 작게 유지 (tiny focal points).
 - **Atmospheric Light (Aero Skyway)** — `#F4F7FA` / `#DCE4EC` / `#2B5B84`.
 - **Subterranean Dark (Void & Relic)** — `#0B0F17` / `#141B29` / `#A3B4CC`.
-  두 팔레트를 `data-theme="aero"|"void"`로 전환. 초기값은
-  `prefers-color-scheme`을 따르고, 헤더의 `VOID`/`AERO` 토글 버튼으로
-  전환 시 기기별 `localStorage`(`design-test-theme`)에 저장됩니다.
+- **Times (Original, 복원)** — 운영본 `main@ad44e11`의 기존 디자인 언어
+  (흑백 모노톤, Times New Roman, 최대 너비 860px)를 그대로 복원해
+  `:root[data-theme="times"]` 스코프로 이식했습니다 (원본 `@media print`는
+  현행 프린트 블록이 전 테마 강제하므로 제외). CV의 `.item-block` 등 원본에
+  스타일이 없던 생성 마크업은 Times에서 카드 테두리 없이 원본 무스타일
+  상태로 되돌리고, Aero 변수는 `:root:not([data-theme])`로 한정해
+  Times/Void에 새지 않도록 했습니다. 이후 Times 가독성 개선(전통 방식):
+  본문 행간 1.75(CJK 1.9 + `keep-all`), 목록 들여쓰기 28px, CV 항목 하단
+  hairline 구분선, 섹션·표·카드 여백 확장을 Times 스코프로만 적용합니다.
+  테마는 **Aero → Void → Times → Aero** 순으로 헤더 토글 버튼이 순환하며,
+  버튼 라벨은 다음 테마명을 표시합니다. 저장값이 없으면 초기값은
+  `prefers-color-scheme`(다크면 Void, 아니면 Aero)이고, 선택은 기기별
+  `localStorage`(`design-test-theme`)에 저장됩니다.
 - **Prismatic Accents** — 오로라 틸 `#4EE2EC`, 아이리데슨트 바이올렛 `#9D7BFF`,
   솔라 골드 `#F5D08A`는 글로우/보더/상태 칙에만 사용. 본문 텍스트용으로는
   대비를 확보한 딥 버전(`#0B7280` 등)을 별도 토큰으로 분리.
@@ -77,7 +87,8 @@ Spec → implementation mapping:
 
 브라우저 검증 (headless Chrome + CDP, 로컬 서버):
 
-- Aero/Void 초기 로드 및 토글 전환 + `localStorage` 저장 확인
+- Aero→Void→Times 토글 순환, Times 적용 시 원본 스타일 복귀 확인,
+  `localStorage` 저장/복원 확인
 - 한국어 전환 시 `lang=ko`, 헤딩 자간 `3.2px`로 축소 확인
 - 뷰 전환(Showcase ↔ Curriculum), 검색 필터(no-match 0건 / 리셋 7건),
   모달 열기(CS229, 탭 5개) 동작 확인
