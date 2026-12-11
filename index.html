@@ -13,7 +13,7 @@
         // DESIGN TEST v1: resolve Aero/Void before first paint (no theme flash)
         try {
             var savedTheme = localStorage.getItem('design-test-theme');
-            if (savedTheme === 'void' || savedTheme === 'aero') {
+            if (savedTheme === 'aero' || savedTheme === 'void' || savedTheme === 'times') {
                 document.documentElement.dataset.theme = savedTheme;
             } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
                 document.documentElement.dataset.theme = 'void';
@@ -33,7 +33,7 @@
            design system 1:1. No DOM id, data-i18n key, or JS hook is renamed.
            ========================================================================== */
 
-        :root,
+        :root:not([data-theme]),
         :root[data-theme="aero"] {
             /* Aero Skyway — Atmospheric Light Mode */
             --bg-page: #F4F7FA;
@@ -309,7 +309,7 @@
 
         :root[data-theme="void"] .lang-btn.active { color: #0B0F17; }
 
-        /* Aero/Void theme toggle — DESIGN TEST addition (id: themeToggle) */
+        /* Theme cycle toggle Aero -> Void -> Times — DESIGN TEST addition (id: themeToggle) */
         .theme-toggle {
             background: transparent;
             border: 1px solid var(--border-secondary);
@@ -1050,6 +1050,252 @@
             .resume-header .contact-info { font-size: 9.5pt !important; line-height: 1.5 !important; }
             .resume-container h2 { letter-spacing: 0.1em !important; }
         }
+        /* ==========================================================================
+           TIMES (Original) — restored verbatim from production main@ad44e11,
+           scoped under :root[data-theme="times"]. Theme cycle:
+           Aero -> Void -> Times -> Aero. (Original @media print omitted:
+           the design-test print block above already forces light paper.)
+           ========================================================================== */
+        :root[data-theme="times"] { --bg-page: #ffffff; --text-primary: #000000; --text-secondary: #333333; --text-muted: #555555; --border-primary: #000000; --border-secondary: #cccccc; --border-subtle: #eeeeee; --font-serif: "Times New Roman", Times, "Songti SC", "SimSun", "Batang", serif; --font-mono: "Courier New", Courier, monospace; --max-width: 860px; --primary-color: #000000; --text-color: #000000; --secondary-text-color: #333333; --border-color: #000000; --font-family: "Times New Roman", Times, "Songti SC", "SimSun", "Batang", serif; }
+        :root[data-theme="times"] *, :root[data-theme="times"] { box-sizing: border-box; margin: 0; padding: 0; }
+        :root[data-theme="times"] { scroll-behavior: smooth; background-color: var(--bg-page); }
+        :root[data-theme="times"] body { background-color: var(--bg-page); color: var(--text-primary); font-family: var(--font-serif); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        :root[data-theme="times"] a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2.5px; cursor: pointer; }
+        :root[data-theme="times"] a:hover { color: var(--text-secondary); }
+        :root[data-theme="times"] .global-header { background: #ffffff; border-bottom: 1px solid var(--border-primary); position: sticky; top: 0; z-index: 1000; width: 100%; }
+        :root[data-theme="times"] .header-inner { max-width: var(--max-width); margin: 0 auto; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; gap: 12px; }
+        :root[data-theme="times"] .header-brand { font-size: 17px; font-weight: bold; color: var(--text-primary); text-decoration: none; letter-spacing: -0.2px; flex-shrink: 0; white-space: nowrap; }
+        :root[data-theme="times"] .header-brand:hover { text-decoration: none; }
+        :root[data-theme="times"] .header-nav { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto; flex-shrink: 0; }
+        :root[data-theme="times"] .nav-item { color: var(--text-primary); text-decoration: none; font-size: 14.5px; height: 32px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; cursor: pointer; box-sizing: border-box; border-bottom: 2px solid transparent; transition: border-color 0.15s ease; }
+        :root[data-theme="times"] #navShowcase { width: 150px; }
+        :root[data-theme="times"] #navCurriculum { width: 155px; }
+        :root[data-theme="times"] #navResume { width: 120px; }
+        :root[data-theme="times"] .nav-item:hover { text-decoration: none; border-bottom: 2px solid var(--border-secondary); }
+        :root[data-theme="times"] .nav-item.active { font-weight: bold; border-bottom: 2px solid var(--border-primary); }
+        :root[data-theme="times"] .lang-group { display: inline-flex; gap: 4px; align-items: center; justify-content: flex-end; flex-shrink: 0; width: 136px; }
+        :root[data-theme="times"] .lang-btn { background: #ffffff; border: 1px solid #767676; color: var(--text-primary); font-family: var(--font-serif); font-size: 12px; font-weight: 500; width: 30px; height: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 0; line-height: 1; box-sizing: border-box; transition: background 0.1s ease, color 0.1s ease, border-color 0.1s ease; }
+        :root[data-theme="times"] .lang-btn:hover { border-color: var(--border-primary); }
+        :root[data-theme="times"] .lang-btn.active { background: var(--border-primary); color: #ffffff; border-color: var(--border-primary); font-weight: bold; }
+        @media (max-width: 820px) {
+        :root[data-theme="times"] .header-inner { flex-wrap: wrap; padding: 8px 14px; gap: 8px; }
+        :root[data-theme="times"] .header-brand { font-size: 16px; }
+        :root[data-theme="times"] .header-nav { order: 3; width: 100%; justify-content: space-between; gap: 4px; }
+        :root[data-theme="times"] #navShowcase, :root[data-theme="times"] #navCurriculum, :root[data-theme="times"] #navResume { width: auto; flex: 1 1 0; font-size: 13px; padding: 0 2px; }
+        :root[data-theme="times"] .lang-group { order: 2; width: auto; }
+        }
+        :root[data-theme="times"] .container { max-width: var(--max-width); margin: 0 auto; padding: 30px 20px 80px 20px; }
+        :root[data-theme="times"] .academic-hero { padding-bottom: 24px; border-bottom: 1px solid var(--border-primary); margin-bottom: 32px; }
+        :root[data-theme="times"] .hero-title { font-size: 30px; font-weight: bold; letter-spacing: -0.5px; margin-bottom: 6px; }
+        :root[data-theme="times"] .hero-subtitle { font-size: 16px; font-style: italic; color: var(--text-secondary); margin-bottom: 14px; }
+        :root[data-theme="times"] .hero-contacts { font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px; line-height: 1.8; }
+        :root[data-theme="times"] .hero-contacts span { margin-right: 14px; display: inline-block; }
+        :root[data-theme="times"] .hero-statement { font-size: 15px; line-height: 1.7; margin-bottom: 20px; color: var(--text-primary); }
+        :root[data-theme="times"] .academic-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13.5px; }
+        :root[data-theme="times"] .academic-table th, :root[data-theme="times"] .academic-table td { border: 1px solid var(--border-secondary); padding: 8px 12px; text-align: left; }
+        :root[data-theme="times"] .academic-table th { background: #fafafa; font-weight: bold; color: var(--text-primary); border-bottom: 1px solid var(--border-primary); }
+        :root[data-theme="times"] .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+        :root[data-theme="times"] .btn-minimal { display: inline-block; background: #ffffff; color: var(--text-primary); border: 1px solid var(--border-primary); padding: 5px 12px; font-family: var(--font-serif); font-size: 13.5px; cursor: pointer; text-decoration: none; transition: all 0.12s ease; }
+        :root[data-theme="times"] .btn-minimal:hover { background: var(--border-primary); color: #ffffff; text-decoration: none; }
+        :root[data-theme="times"] .btn-minimal.active { background: var(--border-primary); color: #ffffff; }
+        :root[data-theme="times"] .section-header { margin-top: 36px; margin-bottom: 18px; }
+        :root[data-theme="times"] .section-heading { font-size: 19px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border-primary); padding-bottom: 4px; margin-bottom: 8px; }
+        :root[data-theme="times"] .section-intro { font-size: 14px; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.6; }
+        :root[data-theme="times"] .search-filter-box { margin-bottom: 22px; display: flex; flex-direction: column; gap: 10px; }
+        :root[data-theme="times"] .search-input { width: 100%; padding: 7px 10px; border: 1px solid var(--border-primary); background: #ffffff; color: var(--text-primary); font-family: var(--font-serif); font-size: 14px; outline: none; }
+        :root[data-theme="times"] .search-input:focus { box-shadow: inset 0 0 0 1px #000000; }
+        :root[data-theme="times"] .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+        :root[data-theme="times"] .filter-btn { background: #ffffff; border: 1px solid var(--border-secondary); color: var(--text-secondary); font-family: var(--font-serif); font-size: 12.5px; padding: 3px 9px; cursor: pointer; }
+        :root[data-theme="times"] .filter-btn:hover { border-color: var(--border-primary); color: var(--text-primary); }
+        :root[data-theme="times"] .filter-btn.active { background: var(--border-primary); color: #ffffff; border-color: var(--border-primary); font-weight: bold; }
+        :root[data-theme="times"] .project-entry { border: 1px solid var(--border-secondary); padding: 16px 18px; margin-bottom: 16px; background: #ffffff; transition: border-color 0.12s ease; }
+        :root[data-theme="times"] .project-entry:hover { border-color: var(--border-primary); }
+        :root[data-theme="times"] .project-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+        :root[data-theme="times"] .project-title { font-size: 16.5px; font-weight: bold; color: var(--text-primary); }
+        :root[data-theme="times"] .project-badge { font-size: 11px; border: 1px solid var(--border-primary); padding: 1px 6px; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px; }
+        :root[data-theme="times"] .project-sub { font-size: 13.5px; font-style: italic; color: var(--text-secondary); margin-bottom: 8px; }
+        :root[data-theme="times"] .project-desc { font-size: 14px; color: var(--text-primary); line-height: 1.6; margin-bottom: 10px; }
+        :root[data-theme="times"] .project-meta { font-size: 13px; color: var(--text-secondary); border-top: 1px dotted var(--border-secondary); padding-top: 8px; margin-bottom: 10px; line-height: 1.6; }
+        :root[data-theme="times"] .project-meta strong { color: var(--text-primary); }
+        :root[data-theme="times"] .project-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        :root[data-theme="times"] .project-actions a, :root[data-theme="times"] .project-actions button { font-size: 13px; }
+        :root[data-theme="times"] .curriculum-entry { border: 1px solid var(--border-secondary); padding: 16px 18px; margin-bottom: 16px; background: #ffffff; transition: border-color 0.12s ease; }
+        :root[data-theme="times"] .curriculum-entry:hover { border-color: var(--border-primary); }
+        :root[data-theme="times"] .curriculum-title { font-size: 16.5px; font-weight: bold; margin-bottom: 2px; }
+        :root[data-theme="times"] .curriculum-inst { font-size: 13px; font-style: italic; color: var(--text-secondary); margin-bottom: 8px; }
+        :root[data-theme="times"] .curriculum-topics { font-size: 13.5px; line-height: 1.6; margin-bottom: 10px; color: var(--text-primary); }
+        :root[data-theme="times"] .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.5); z-index: 2000; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
+        :root[data-theme="times"] .modal-overlay.active { display: flex; }
+        :root[data-theme="times"] .modal-window { background: #ffffff; border: 2px solid var(--border-primary); width: 100%; max-width: 820px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; }
+        :root[data-theme="times"] .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border-primary); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; background: #fafafa; }
+        :root[data-theme="times"] .modal-title-text { font-size: 17px; font-weight: bold; color: var(--text-primary); }
+        :root[data-theme="times"] .modal-sub-text { font-size: 13px; font-style: italic; color: var(--text-secondary); }
+        :root[data-theme="times"] .modal-close-btn { background: none; border: 1px solid var(--border-primary); padding: 3px 8px; font-family: var(--font-serif); font-size: 12.5px; cursor: pointer; color: var(--text-primary); }
+        :root[data-theme="times"] .modal-close-btn:hover { background: var(--border-primary); color: #ffffff; }
+        :root[data-theme="times"] .modal-tabs-bar { display: flex; border-bottom: 1px solid var(--border-primary); background: #ffffff; overflow-x: auto; padding: 0 8px; }
+        :root[data-theme="times"] .modal-tab-btn { background: #ffffff; border: none; border-bottom: 2px solid transparent; padding: 8px 12px; font-family: var(--font-serif); font-size: 13px; cursor: pointer; color: var(--text-secondary); white-space: nowrap; }
+        :root[data-theme="times"] .modal-tab-btn:hover { color: var(--text-primary); }
+        :root[data-theme="times"] .modal-tab-btn.active { color: var(--text-primary); font-weight: bold; border-bottom: 2px solid var(--border-primary); background: #f5f5f5; }
+        :root[data-theme="times"] .modal-body-scroll { padding: 20px 22px; overflow-y: auto; flex: 1; font-size: 14.5px; line-height: 1.7; color: var(--text-primary); }
+        :root[data-theme="times"] .modal-body-scroll h4 { font-size: 15.5px; font-weight: bold; margin: 14px 0 6px 0; border-bottom: 1px dotted var(--border-secondary); padding-bottom: 3px; }
+        :root[data-theme="times"] .modal-body-scroll h4:first-child { margin-top: 0; }
+        :root[data-theme="times"] .modal-body-scroll code, :root[data-theme="times"] .modal-body-scroll pre { font-family: var(--font-mono); font-size: 13px; background: #f8f8f8; padding: 2px 4px; border: 1px solid #e0e0e0; }
+        :root[data-theme="times"] .modal-body-scroll pre { padding: 10px; margin: 10px 0; overflow-x: auto; white-space: pre-wrap; }
+        :root[data-theme="times"] .modal-footer { padding: 10px 18px; border-top: 1px solid var(--border-primary); background: #fafafa; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        :root[data-theme="times"] #view-showcase, :root[data-theme="times"] #view-curriculum, :root[data-theme="times"] #view-resume { display: none; }
+        :root[data-theme="times"] #view-showcase.active, :root[data-theme="times"] #view-curriculum.active, :root[data-theme="times"] #view-resume.active { display: block; }
+        :root[data-theme="times"] .resume-banner { border-bottom: 1px solid var(--border-primary); padding: 10px 0; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        :root[data-theme="times"] .resume-container { max-width: var(--max-width); margin: 0 auto; }
+        :root[data-theme="times"] .resume-header, :root[data-theme="times"] .resume-container header { border-bottom: 1px solid var(--border-primary); padding-bottom: 12px; margin-bottom: 24px; }
+        :root[data-theme="times"] .resume-header h1, :root[data-theme="times"] .resume-container h1 { font-size: 28px; font-weight: bold; margin-bottom: 6px; }
+        :root[data-theme="times"] .resume-header .contact-info, :root[data-theme="times"] .resume-container .contact-info { font-size: 13.5px; color: var(--text-secondary); line-height: 1.8; }
+        :root[data-theme="times"] .resume-header .contact-info a, :root[data-theme="times"] .resume-container .contact-info a { color: var(--text-primary); }
+        :root[data-theme="times"] .resume-header .separator, :root[data-theme="times"] .resume-container .separator { margin: 0 4px; color: var(--border-secondary); }
+        :root[data-theme="times"] #view-curriculum .section-header { margin-top: 0; }
+        :root[data-theme="times"] .resume-container section { margin-bottom: 24px; }
+        :root[data-theme="times"] .resume-container h2 { font-size: 17px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border-primary); padding-bottom: 3px; margin-bottom: 10px; }
+        :root[data-theme="times"] .resume-container h3 { font-size: 15px; font-weight: bold; margin: 12px 0 4px 0; }
+        :root[data-theme="times"] .resume-container ul { margin: 6px 0 10px 22px; }
+        :root[data-theme="times"] .resume-container li { margin-bottom: 4px; }
+        :root[data-theme="times"] .resume-container .footer { border-top: 1px solid var(--border-secondary); padding-top: 12px; margin-top: 30px; font-size: 12.5px; color: var(--text-muted); text-align: center; }
+
+        /* TIMES overrides for Aero/Void-only treatments that the original
+           stylesheet never declared (ambient layers, display tracking). */
+        :root[data-theme="times"] body::before,
+        :root[data-theme="times"] body::after,
+        :root[data-theme="times"] .project-entry::before,
+        :root[data-theme="times"] .curriculum-entry::before,
+        :root[data-theme="times"] .project-badge::before { display: none !important; }
+        :root[data-theme="times"] ::selection { background: #000000; color: #ffffff; }
+        :root[data-theme="times"] :focus-visible { outline-color: #000000; }
+        :root[data-theme="times"] .header-brand,
+        :root[data-theme="times"] .hero-title,
+        :root[data-theme="times"] .section-heading,
+        :root[data-theme="times"] .resume-header h1,
+        :root[data-theme="times"] .resume-container h1,
+        :root[data-theme="times"] .resume-container h2,
+        :root[data-theme="times"] .project-title,
+        :root[data-theme="times"] .curriculum-title,
+        :root[data-theme="times"] .modal-title-text,
+        :root[data-theme="times"] .modal-body-scroll h4,
+        :root[data-theme="times"] .academic-table th { font-family: var(--font-serif); }
+        :root[data-theme="times"] .hero-subtitle,
+        :root[data-theme="times"] .project-sub,
+        :root[data-theme="times"] .curriculum-inst,
+        :root[data-theme="times"] .modal-sub-text,
+        :root[data-theme="times"] .resume-header .contact-info,
+        :root[data-theme="times"] .resume-container .contact-info,
+        :root[data-theme="times"] .resume-container .footer,
+        :root[data-theme="times"] .resume-container .item-sub,
+        :root[data-theme="times"] .resume-container .item-header span:last-child,
+        :root[data-theme="times"] .filter-btn,
+        :root[data-theme="times"] .modal-tab-btn,
+        :root[data-theme="times"] .modal-close-btn,
+        :root[data-theme="times"] .project-badge,
+        :root[data-theme="times"] .theme-toggle { font-family: var(--font-serif); }
+        :root[data-theme="times"] .header-brand,
+        :root[data-theme="times"] .hero-title,
+        :root[data-theme="times"] .hero-subtitle,
+        :root[data-theme="times"] .section-heading,
+        :root[data-theme="times"] .resume-header h1,
+        :root[data-theme="times"] .resume-container h1,
+        :root[data-theme="times"] .resume-container h2,
+        :root[data-theme="times"] .academic-table th,
+        :root[data-theme="times"] .btn-minimal,
+        :root[data-theme="times"] .filter-btn,
+        :root[data-theme="times"] .nav-item,
+        :root[data-theme="times"] .modal-title-text,
+        :root[data-theme="times"] .modal-sub-text,
+        :root[data-theme="times"] .modal-tab-btn,
+        :root[data-theme="times"] .modal-close-btn,
+        :root[data-theme="times"] .theme-toggle { text-transform: none; letter-spacing: normal; }
+        :root[data-theme="times"] .section-heading,
+        :root[data-theme="times"] .resume-container h2 { background: none; }
+        :root[data-theme="times"] .btn-minimal,
+        :root[data-theme="times"] .project-entry,
+        :root[data-theme="times"] .curriculum-entry,
+        :root[data-theme="times"] .search-input,
+        :root[data-theme="times"] .academic-table,
+        :root[data-theme="times"] .modal-window,
+        :root[data-theme="times"] .filter-btn,
+        :root[data-theme="times"] .theme-toggle,
+        :root[data-theme="times"] .modal-close-btn,
+        :root[data-theme="times"] .resume-container .item-block { border-radius: 0; }
+        :root[data-theme="times"] .global-header,
+        :root[data-theme="times"] .project-entry,
+        :root[data-theme="times"] .curriculum-entry,
+        :root[data-theme="times"] .search-input,
+        :root[data-theme="times"] .academic-table,
+        :root[data-theme="times"] .modal-window,
+        :root[data-theme="times"] .btn-minimal,
+        :root[data-theme="times"] .resume-container .item-block { -webkit-backdrop-filter: none; backdrop-filter: none; }
+        :root[data-theme="times"] .project-entry:hover,
+        :root[data-theme="times"] .curriculum-entry:hover,
+        :root[data-theme="times"] .btn-minimal:hover,
+        :root[data-theme="times"] .modal-close-btn:hover,
+        :root[data-theme="times"] .filter-btn:hover { box-shadow: none; }
+        :root[data-theme="times"] .hero-statement strong { color: #000000; }
+        :root[data-theme="times"] .search-input:focus { border-color: #000000; }
+        :root[data-theme="times"] a { text-decoration-color: #000000; }
+        :root[data-theme="times"] .resume-container .item-block { background: #ffffff; border-color: #cccccc; box-shadow: none; }
+        :root[data-theme="times"] .theme-toggle { background: #ffffff; border: 1px solid #767676; color: #000000; font-size: 12px; height: 24px; padding: 0 8px; }
+        :root[data-theme="times"] .theme-toggle:hover { border-color: #000000; color: #000000; box-shadow: none; }
+        :root[data-theme="times"] body,
+        :root[data-theme="times"] a,
+        :root[data-theme="times"] .btn-minimal,
+        :root[data-theme="times"] .project-entry,
+        :root[data-theme="times"] .curriculum-entry,
+        :root[data-theme="times"] .nav-item,
+        :root[data-theme="times"] .lang-btn,
+        :root[data-theme="times"] .filter-btn,
+        :root[data-theme="times"] .search-input { transition-duration: 120ms; }
+        /* CV fidelity: generated resume blocks were unstyled in the original,
+           so the design-test card treatment is removed entirely in Times. */
+        :root[data-theme="times"] .resume-container .item-block { border: none; padding: 0; margin: 0; background: transparent; }
+        :root[data-theme="times"] .resume-container .item-header { display: block; font-weight: 400; }
+        :root[data-theme="times"] .resume-container .item-header span:last-child { display: inline; font-size: inherit; font-weight: 400; letter-spacing: normal; color: #000000; white-space: normal; }
+        :root[data-theme="times"] .resume-container .item-sub { font-size: inherit; letter-spacing: normal; color: #000000; }
+        :root[data-theme="times"] .resume-container li,
+        :root[data-theme="times"] .resume-container p { font-weight: 400; color: #000000; }
+        :root[data-theme="times"] .resume-header .contact-info,
+        :root[data-theme="times"] .resume-container .contact-info { letter-spacing: normal; }
+        :root[data-theme="times"] .resume-container .footer { letter-spacing: normal; }
+        /* Original tracking/transform values flattened by the generic reset above */
+        :root[data-theme="times"] .header-brand { letter-spacing: -0.2px; }
+        :root[data-theme="times"] .hero-title { letter-spacing: -0.5px; }
+        :root[data-theme="times"] .section-heading { letter-spacing: 0.5px; text-transform: uppercase; }
+        :root[data-theme="times"] .resume-container h2 { letter-spacing: 0.5px; text-transform: uppercase; }
+        /* Original regular weight (the new design uses 300-500) */
+        :root[data-theme="times"] .hero-statement,
+        :root[data-theme="times"] .section-intro,
+        :root[data-theme="times"] .project-desc,
+        :root[data-theme="times"] .curriculum-topics,
+        :root[data-theme="times"] .search-input,
+        :root[data-theme="times"] .btn-minimal { font-weight: 400; }
+        /* Readability pass (traditional typography only): leading,
+           indentation, and hairline rules. No new colors/effects. */
+        :root[data-theme="times"] body { line-height: 1.75; }
+        :root[data-theme="times"]:lang(ko) body,
+        :root[data-theme="times"]:lang(ja) body,
+        :root[data-theme="times"]:lang(zh) body { line-height: 1.9; letter-spacing: 0.01em; word-break: keep-all; }
+        :root[data-theme="times"] .hero-statement { line-height: 1.85; }
+        :root[data-theme="times"] .academic-hero { margin-bottom: 40px; }
+        :root[data-theme="times"] .section-heading { margin-bottom: 16px; padding-bottom: 6px; }
+        :root[data-theme="times"] .academic-table th { letter-spacing: 0.08em; padding: 11px 14px; }
+        :root[data-theme="times"] .academic-table td { padding: 11px 14px; line-height: 1.65; }
+        :root[data-theme="times"] .project-entry,
+        :root[data-theme="times"] .curriculum-entry { padding: 20px 22px; margin-bottom: 22px; }
+        :root[data-theme="times"] .resume-container section { margin-bottom: 40px; }
+        :root[data-theme="times"] .resume-container h2 { margin-bottom: 18px; padding-bottom: 8px; }
+        :root[data-theme="times"] .resume-container p { margin-bottom: 14px; }
+        :root[data-theme="times"] .resume-container ul { margin: 8px 0 14px 28px; }
+        :root[data-theme="times"] .resume-container li { margin-bottom: 7px; }
+        :root[data-theme="times"] .resume-container .item-block { padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid #dddddd; }
+        :root[data-theme="times"] .resume-container .item-block:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+        :root[data-theme="times"] .resume-container .item-sub { margin: 3px 0 9px 14px; }
+        :root[data-theme="times"] .resume-container .item-header span:last-child { margin-left: 0.75em; }
+        :root[data-theme="times"] .modal-body-scroll { line-height: 1.8; }
+
     </style>
 </head>
 <body>
@@ -1069,7 +1315,7 @@
                 <button class="lang-btn" data-lang="jp">JA</button>
                 <button class="lang-btn" data-lang="chn">ZH</button>
             </div>
-            <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle Aero / Void color theme" title="Toggle Aero / Void theme">VOID</button>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch design theme to Void" title="Switch to Void theme">VOID</button>
         </div>
     </header>
 
@@ -2484,21 +2730,30 @@
         });
     </script>
     <script>
-        // DESIGN TEST v1: Aero <-> Void toggle (persisted per-visitor)
+        // DESIGN TEST v1: Aero -> Void -> Times cycle (persisted per-visitor)
         (function () {
             var btn = document.getElementById('themeToggle');
             var meta = document.getElementById('metaThemeColor');
+            var NEXT = { aero: 'void', void: 'times', times: 'aero' };
+            var LABEL = { aero: 'AERO', void: 'VOID', times: 'TIMES' };
+            var META = { aero: '#F4F7FA', void: '#0B0F17', times: '#FFFFFF' };
+            function currentTheme() {
+                var t = document.documentElement.dataset.theme;
+                return (t === 'aero' || t === 'void' || t === 'times') ? t : 'aero';
+            }
             function syncToggle() {
-                var isVoid = document.documentElement.dataset.theme === 'void';
+                var current = currentTheme();
+                var next = NEXT[current];
                 if (btn) {
-                    btn.textContent = isVoid ? 'AERO' : 'VOID';
-                    btn.setAttribute('aria-pressed', isVoid ? 'true' : 'false');
+                    btn.textContent = LABEL[next];
+                    btn.title = 'Switch to ' + LABEL[next] + ' theme';
+                    btn.setAttribute('aria-label', 'Switch design theme to ' + LABEL[next]);
                 }
-                if (meta) meta.setAttribute('content', isVoid ? '#0B0F17' : '#F4F7FA');
+                if (meta) meta.setAttribute('content', META[current]);
             }
             syncToggle();
             if (btn) btn.addEventListener('click', function () {
-                var next = document.documentElement.dataset.theme === 'void' ? 'aero' : 'void';
+                var next = NEXT[currentTheme()];
                 document.documentElement.dataset.theme = next;
                 try { localStorage.setItem('design-test-theme', next); } catch (e) {}
                 syncToggle();
